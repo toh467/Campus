@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&display=swap">
+<title>Електронний кампус (навчальна копія)</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7fb;--card:#fff;--text:#111827;--muted:#6b7280;--line:#e5e7eb;--primary:#0f5a9c;--th:#dfe1ea;--chip:#eef3fa;--bad-bg:#fff1f2;--bad:#dc2626;--ok-bg:#e8f7ee;--ok:#15803d;--idle-bg:#f1f2f6}
+:root{color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 "Exo 2",Ubuntu,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+header{height:62px;background:var(--card);border-top:3px solid var(--primary);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{font-size:15px;line-height:1.1;color:var(--primary)}.logo b{font-size:19px;display:block}
+.logo i{font-style:normal;font-size:10px;background:var(--primary);color:#fff;padding:1px 5px;border-radius:4px;margin-left:4px}
+.hr{display:flex;gap:14px;align-items:center;color:var(--muted);font-size:12px}
+button,select{font:inherit;color:inherit}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:8px;width:34px;height:34px;cursor:pointer}
+.ava{width:26px;height:26px;border-radius:50%;background:var(--th);flex:none;display:inline-grid;place-items:center;font-size:11px;color:var(--muted)}
+.wrap{display:flex}
+nav{width:190px;flex:none;background:var(--card);padding:12px 4px;min-height:calc(100vh - 62px)}
+nav a{display:flex;gap:12px;align-items:center;min-height:34px;padding:6px 14px;margin:2px 3px;border-radius:8px;color:var(--text);text-decoration:none;font-size:10.5px;font-weight:600;line-height:1.3;cursor:pointer}
+nav .ni{display:grid;place-items:center;flex:none}nav .ni svg{width:17px;height:17px;color:var(--text);opacity:.72;--ib:var(--card)}nav a.on .ni svg{color:#fff;opacity:1;--ib:var(--primary)}nav .ext{width:13px;height:13px;margin-left:auto;flex:none;opacity:.6}
+.k{fill:none;stroke:var(--ib);stroke-width:1.7;stroke-linecap:round}.kf{fill:var(--ib)}
+nav a.on{background:var(--primary);color:#fff;font-weight:600}
+nav a:hover:not(.on){background:var(--bg)}
+nav hr{border:0;border-top:1px solid var(--line);margin:14px 12px}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+main{flex:1;padding:20px;min-width:0}
+.bc{font-size:11px;color:var(--muted)}.bc b{color:var(--text);font-weight:600}
+h1{font-size:28px;margin:18px 0 6px;font-weight:600}
+.sub{font-size:11.5px;color:var(--muted);max-width:980px;margin:0 0 18px}
+.card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(20,30,60,.08);max-width:1000px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bar h3{margin:0;font-size:15px}.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px}
+select{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 8px;font-size:12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 14px;font-size:11px;cursor:pointer}
+.seg button.on{background:var(--primary);color:#fff;border-radius:6px;font-weight:600}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th{background:var(--th);text-align:left;font-size:11px;padding:10px 12px;text-transform:uppercase;font-weight:600}
+th:first-child{border-radius:8px 0 0 8px}th:last-child{border-radius:0 8px 8px 0}
+td{padding:14px 12px;border-bottom:1px solid var(--line);font-size:11.5px;font-weight:500;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td a{color:var(--text);text-decoration:underline}
+.t{display:flex;align-items:center;gap:8px;margin:3px 0}
+.chip{background:var(--chip);color:var(--primary);font-weight:700;padding:3px 10px;border-radius:6px;font-size:11px}
+.bad{display:inline-block;width:74px;text-align:center;border:1px solid var(--bad);background:var(--bad-bg);color:var(--bad);padding:5px 0;border-radius:6px;font-size:11px}
+.bad.good{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.cal{table-layout:fixed;min-width:820px}.cal th:nth-child(1){width:34%}.cal th:nth-child(2){width:26%}.cal th:nth-child(n+3){width:10%}.cal th:nth-child(n+3),.cal td:nth-child(n+3){text-align:center}.cal td{height:58px}
+.st{border:1px solid var(--line);background:var(--idle-bg);color:var(--muted);padding:5px 8px;border-radius:6px;font-size:10.5px;font-weight:700}
+.st.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.form{max-width:640px}.form h3{margin:22px 0 8px;font-size:15px}
+label{display:block;font-size:11px;color:var(--muted);margin:14px 0 4px}
+.f{position:relative}
+input{width:100%;height:38px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:0 38px 0 10px;font:inherit;font-size:12px}
+.f button{position:absolute;right:6px;top:5px;border:0;background:none;cursor:pointer;color:var(--muted)}
+.err{color:var(--bad);font-size:11px;min-height:16px;margin-top:4px}
+.save{background:var(--primary);color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer}
+.big{width:90px;height:90px;font-size:30px}
+.msg{padding:40px 10px;text-align:center;color:var(--muted)}
+main{display:flex;flex-direction:column}#app{flex:1}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10.5px;color:var(--muted);padding-top:40px}footer a{color:var(--muted);margin-right:16px;text-decoration:none}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;max-width:1500px}.grid>div{min-width:0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid .card,.g2 .card{max-width:none}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:20px}.card h2{font-size:21px;margin:8px 0 12px;font-weight:600}
+.lk{display:block;color:var(--primary);font-size:11.5px;font-weight:600;text-decoration:none;margin:9px 0}.lk:hover{text-decoration:underline}
+.ic{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--primary);color:#fff;font-size:11px;font-weight:700;margin-right:6px}
+.out{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:8px 10px;font-size:11px;font-weight:600;cursor:pointer}.out:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:20px;padding:8px 0;font-size:12px}.row span:first-child{color:var(--muted);opacity:.75;font-weight:600;width:140px;flex:none}
+.ava svg{width:100%;height:100%;display:block}.f button{display:grid;place-items:center;width:28px;height:28px}
+.sf{max-width:668px;padding:26px}.sf h3{font-size:15px;font-weight:600;margin:0}.sf label{font-size:10px;margin:14px 0 6px}.sf input{height:33px;font-size:10px}.sf .f{margin-bottom:22px}.sf .f button{top:2px}.sf .save{width:112px;height:42px;padding:0;font-size:11px;border-radius:6px}
+.tag{font-size:10px;background:var(--chip);color:var(--primary);padding:3px 7px;border-radius:6px;font-weight:600}.tag.g{color:var(--muted);background:var(--idle-bg)}
+.sec{font-size:13px;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:8px;margin:20px 0 6px}
+.news{padding:16px 0;border-bottom:1px solid var(--line)}.news h4{margin:0 0 6px;font-size:16px;font-weight:600}.news p{margin:0 0 10px;font-size:12px}.news small{font-size:10.5px;color:var(--muted);font-weight:600}.news.old{opacity:.55}
+.pg{display:flex;gap:6px;justify-content:center;padding-top:14px}.pg button{border:0;background:none;width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:11px}.pg button.on{background:var(--primary);color:#fff}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--card)}.tabs button{border:0;background:none;padding:6px 10px;font-size:11px;border-radius:6px;cursor:pointer}.tabs button.on{background:var(--primary);color:#fff;font-weight:600}
+.sv th{font-size:10px}.sv tr:nth-child(odd) td{background:rgba(120,130,160,.07)}.sv a{color:var(--primary);font-weight:700;text-decoration:none}
+@media(max-width:1100px){.grid,.g2{grid-template-columns:1fr}.hero svg{display:none}}
+.mb,.bd{display:none}
+@media(max-width:800px){
+.mb{display:grid;place-items:center;font-size:17px;flex:none}
+header{padding:0 12px}.hr{gap:10px}.hr>span:first-child{display:none}
+.wrap{padding-left:54px}
+nav{position:fixed;left:0;top:calc(62px + env(safe-area-inset-top,0px));bottom:0;width:54px;min-height:0;padding:10px 0;overflow-x:hidden;overflow-y:auto;z-index:6;transition:width .2s ease,box-shadow .2s ease}
+nav a{justify-content:center;padding:6px 0;margin:2px 7px}
+nav a>span:not(.ni),nav .ext{display:none}
+nav hr{margin:10px 12px}
+body.open nav{width:250px;z-index:20;box-shadow:6px 0 24px rgba(0,0,0,.25)}
+body.open nav a{justify-content:flex-start;padding:6px 14px;margin:2px 8px}
+body.open nav a>span:not(.ni){display:inline}body.open nav .ext{display:block}
+body.open .bd{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15}
+main{padding:14px 12px}h1{font-size:22px}
+.big{width:64px;height:64px}.t{gap:6px}td{font-size:11px}
+table{min-width:0}.sem{min-width:700px}.sv{min-width:900px}
+th,td{padding-left:8px;padding-right:8px}
+.row{flex-direction:column;gap:2px}.row span:first-child{width:auto!important}.row span,.row a{overflow-wrap:anywhere}
+[style="flex:1"]{min-width:0}[style="display:flex;gap:14px"]{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div style="display:flex;align-items:center;gap:10px"><button class="ib mb" id="menu" aria-label="Відкрити меню" aria-expanded="false" aria-controls="nav">☰</button><div class="logo">Електронний<b>Кампус <i>beta</i></b></div></div>
+<div class="hr"><span>Switch to English</span><span class="ava" id="hav"></span></div>
+</header>
+<div class="bd" id="bd"></div>
+<div class="wrap">
+<nav id="nav"></nav>
+<main><div id="app"></div><footer><span><a href="#home">Про систему</a><a href="#home">Документи університету</a><a href="#home">Правила використання</a><a href="#home">Контакти</a></span><span>Навчальний проєкт · 2026</span></footer></main>
+</div>
+<script>
+var NAV=[["home","Головна","⌂"],0,["profile","Профіль","◉"],["news","Оголошення","▤"],["settings","Налаштування","⚙"],0,["current","Поточний контроль","✔"],["calendar","Результати календарного контролю","▦"],["semester","Семестровий контроль","🎓"],["curator","Куратор","☺"],["messages","Повідомлення","✉"],["contacts","Список контактів","☷"],["survey","Опитування «Викладач очима студентів»","▭"],["bonus","Додаткові бали","☆"]];
+var T={a:"Іваненко Олена Петрівна",b:"Коваль Марко Андрійович",c:"Мельник Ірина Василівна",d:"Шевченко Дмитро Олегович",e:"Бондар Софія Миколаївна",f:"Ткач Андрій Сергійович",g:"Савчук Наталія Іванівна"};
+var SCORE={"Психологія":51,"Психологія конфлікту":51,"Бази даних":40,"Вступ до філософії":37,"Права і свободи людини та протидія корупції":54,"Англійська мова професійного спрямування":42,"Історія розвитку військової техніки":60};
+var CUR=[
+["2026-2027",1,"Психологія",["Волянюк Наталія Юріївна","Тищенко Олена Вікторівна"]],["2026-2027",1,"Психологія конфлікту",["Волянюк Наталія Юріївна","Гаваза Леся Василівна"]],["2026-2027",1,"Бази даних",["Ульяницька Ксенія Олександрівна"]],
+["2026-2027",1,"Вступ до філософії",["Кравченко Ірина Анатоліївна"]],["2026-2027",1,"Права і свободи людини та протидія корупції",["Гречишникова Вікторія Володимирівна","Полякова Ірина Валентинівна"]],
+["2026-2027",1,"Англійська мова професійного спрямування",["Дорошенко Людмила Володимирівна"]],["2026-2027",1,"Історія розвитку військової техніки",["Веденєєв Дмитро Валерійович"]],
+["2025-2026",1,"Фізика. Частина 1",[T.d]],["2025-2026",2,"Фізика. Частина 2",[T.e]]];
+var CAL=[["Комп’ютерні мережі","Бойко Олександра Володимирівна",1,1],["Права і свободи людини та протидія корупції","Полякова Ірина Валентинівна",1,1],["Бази даних","Ульяницька Ксенія Олександрівна",1,1],["Вища математика. Частина 3. Ряди. Операційне числення","Дрозд Вячеслав Володимирович",1,1],["Англійська мова професійного спрямування","Дорошенко Людмила Володимирівна",1,1],["Архітектура комп’ютерних систем","Ковальов Микола Олександрович",0,1]];
+var SEM=[["2026-12-28","Вища математика. Частина 3. Ряди. Операційне числення","Екзамен","Основна","Блажієвська Ірина Петрівна",0,3],["2026-12-24","Бази даних","Екзамен","Основна","Ульяницька Ксенія Олександрівна",0,3],["2026-12-21","Комп’ютерні мережі","Екзамен","Основна","Ролік Олександр Іванович",0,3],["2026-12-19","Архітектура комп’ютерних систем","Залік","Основна","Ковальов Микола Олександрович",0,3],["2026-12-19","Вступ до філософії","Залік","Основна","Стребкова Юлія Віталіївна",0,3],["2026-12-19","Основи національного спротиву / Цивільний захист, оборона та патріотичне виховання","Залік","Основна","Канюка Олексій Федорович",0,3],["2026-12-19","Права і свободи людини та протидія корупції","Залік","Основна","Гречишникова Вікторія Володимирівна",0,3],["2026-12-19","Психологія конфлікту","Залік","Основна","Волянюк Наталія Юріївна",0,3]];
+var st={year:"2026-2027",half:1};
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var PH={},AC={"Волянюк Наталія Юріївна":"#d62828","Ульяницька Ксенія Олександрівна":"#8d5a4b","Блажієвська Ірина Петрівна":"#2b2b2b","Ролік Олександр Іванович":"#7a7f87","Стребкова Юлія Віталіївна":"#a37b3c"};
+function ava(n){if(PH[n])return '<img class="ava" src="'+esc(PH[n])+'" alt="">';if(AC[n])return '<span class="ava" style="background:'+AC[n]+';color:#fff">'+esc(n[0])+'</span>';return '<span class="ava">'+BULB+'</span>'}
+function shell(crumb,title,sub,body){return '<div class="bc">Головна &nbsp;›&nbsp; <b>'+crumb+'</b></div><h1>'+title+'</h1><p class="sub">'+sub+'</p>'+body}
+var ME='Наконечний Антон Олександрович',CONTACTS=[];
+var BULB='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#e9eaf3"/><path d="M50 22c-11 0-19 8-19 18 0 7 4 11 8 16 2 3 3 5 3 8h16c0-3 1-5 3-8 4-5 8-9 8-16 0-10-8-18-19-18z" fill="#fff"/><rect x="41" y="68" width="18" height="5" rx="2" fill="#fff"/><rect x="43" y="76" width="14" height="5" rx="2" fill="#fff"/></svg>';
+var EYE='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+var S=function(b){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+b+'</svg>'},F='fill="currentColor"';
+var IC={
+home:S('<path '+F+' d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+profile:S('<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" '+F+'/><path d="M6.5 18c1-2.2 3-3 5.5-3s4.5.8 5.5 3" fill="none" stroke="currentColor" stroke-width="2"/>'),
+news:S('<rect x="5" y="3" width="13" height="18" rx="2" '+F+'/><path class="k" d="M8.5 8h6M8.5 12h6M8.5 16h3.5"/>'),
+settings:S('<circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.3 3.3"/><circle cx="12" cy="12" r="6.4" '+F+'/><circle cx="12" cy="12" r="2.6" class="kf"/>'),
+current:S('<circle cx="12" cy="12" r="10" '+F+'/><path class="k" d="M7.5 12.3l3 3 6-6.3"/>'),
+calendar:S('<rect x="5" y="4.5" width="14" height="17" rx="2" '+F+'/><rect x="8.5" y="2.5" width="7" height="4" rx="1.2" '+F+'/><path class="k" d="M8.5 11h7M8.5 15h7"/>'),
+semester:S('<path '+F+' d="M12 4 1.5 9.5 12 15l8.5-4.5V16H22V9.5z"/><path '+F+' d="M6 13.2V17c0 1.6 2.7 3 6 3s6-1.4 6-3v-3.8L12 16.5z"/>'),
+curator:S('<path '+F+' d="M12 3 2 8l10 5 10-5z"/><path d="M6.5 12.5v2.2a5.5 5.5 0 0 0 11 0v-2.2" fill="none" stroke="currentColor" stroke-width="2"/>'),
+messages:S('<path '+F+' d="M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4z"/><path class="k" d="M8 8.5h8M8 12h5"/>'),
+contacts:S('<circle cx="9" cy="8" r="3.6" '+F+'/><circle cx="17.2" cy="9" r="2.8" '+F+'/><path '+F+' d="M2 20c0-3.6 3-6 7-6s7 2.4 7 6z"/><path '+F+' d="M16 14.3c3.6-.3 6.3 1.6 6.3 5.7H18c0-2.2-.8-4-2-5.7z"/>'),
+survey:S('<rect x="3" y="4" width="18" height="10" rx="1.5" '+F+'/><rect x="11" y="14" width="2" height="7" '+F+'/><path class="k" d="M7 8h10M7 11h6"/>'),
+bonus:S('<path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>')
+};
+var EXT='<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+var NEWS=[['Другий календарний контроль осіннього семестру','З 23 до 28 листопада 2026 року триває другий календарний контроль осіннього семестру.','2026-11-23 - 2026-11-28',1],['Шановні студенти!','Просимо взяти участь в опитуванні «Викладач очима студентів» щодо якості викладання науково-педагогічними працівниками протягом минулого семестру.','2026-06-10 - 2026-06-30'],['Нарахування додаткових балів','Додаткові бали до рейтингу успішності можна подати в модулі «Додаткові бали».','2026-05-11 - 2026-05-17'],['Другий календарний контроль весняного семестру','З 27 квітня до 3 травня 2026 року триватиме другий календарний контроль весняного семестру для студентів бакалаврату 1–3 курсів та магістратури 1 курсу.','2026-04-25 - 2026-05-03'],['Перший календарний контроль','Зараз період 1-го календарного контролю, який триватиме у період: 2026-03-16 по 2026-03-22','2026-03-16 - 2026-03-22']];
+var SC=['Об’єктивність оцінювання','Вміння донести матеріал до студентів','Вміння налагодити партнерські стосунки зі студентами','Доброзичливість та тактовність по відношенню до студентів','Організація взаємодії зі студентами в умовах дистанційного режиму навчання'];
+var SURV=[['Бондар Наталія Володимирівна',4.02,4.02,4,4.22,4,3.67,4.22],['Ткач Андрій Олександрович',4.37,4.35,4.5,4.25,4,4.25,4.75],['Савчук Валерій Анатолійович',4.05,4.05,3.5,4,4.5,4.75,3.5]];
+function f2(n){return n.toFixed(2).replace('.',',')}
+var R={
+home:function(){
+ var L=['Розклад занять та сесії','Питання щодо навчання','Загальноуніверситетські оголошення','Каталог бібліотеки','Новини університету','Студентська рада'],L2=['Поширені запитання','Інструкція користувача','Інструкція користування для студентів'];
+ var lk=function(t){return `<a class='lk' href='#home'>${t}</a>`};
+ return `<h1 style='margin-top:0'>Вітаємо, ${ME}!</h1><div class='grid'><div><div class='card'><div class='hero'><div><h2>Другий календарний контроль осіннього семестру</h2><p style='font-size:12px'>З 23 до 28 листопада 2026 року триває другий календарний контроль осіннього семестру.</p><a class='out' href='#news' style='display:inline-block;text-decoration:none'>Детальніше</a></div><svg width='170' height='170' viewBox='0 0 170 170' aria-hidden='true'><rect x='15' y='30' width='125' height='115' rx='8' fill='#fff' stroke='#111' stroke-width='8'/><rect x='15' y='30' width='125' height='28' fill='#e8590c' stroke='#111' stroke-width='8'/><rect x='45' y='10' width='9' height='32' rx='4' fill='#111'/><rect x='100' y='10' width='9' height='32' rx='4' fill='#111'/><g fill='#111'><rect x='35' y='75' width='16' height='14'/><rect x='65' y='75' width='16' height='14'/><rect x='95' y='75' width='16' height='14'/><rect x='35' y='105' width='16' height='14'/><rect x='65' y='105' width='16' height='14'/></g><circle cx='125' cy='125' r='34' fill='#2f9e44' stroke='#111' stroke-width='6'/><path d='M108 125l12 12 22-26' fill='none' stroke='#fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/></svg></div></div><div class='g2' style='margin-top:16px'><div class='card'><h2>Соціальні мережі</h2><p style='font-size:12px'>Тут можна знайти актуальну інформацію про роботу системи та інші сервіси в соціальних мережах.</p><div class='t' style='gap:18px;flex-wrap:wrap;margin-top:18px'>${['Facebook','Twitter','Instagram','Github'].map(n=>`<a class='lk' href='#home' style='margin:0'><span class='ic'>${n[0]}</span>${n}</a>`).join('')}</div></div><div class='card'><h2>Служба підтримки</h2><p style='font-size:12px'>Ви завжди можете звернутися в службу підтримки:</p><a class='lk' href='#home'><span class='ic'>✎</span>Форма пропозицій</a><a class='lk' href='#home'><span class='ic'>✉</span>Пошта</a><a class='lk' href='#home'><span class='ic'>☰</span>Чат підтримки</a></div></div></div><div class='card'><h2>Інформація</h2>${L.map(lk).join('')}<hr style='border:0;border-top:1px solid var(--line);margin:16px 0'>${L2.map(lk).join('')}</div></div>`},
+profile:function(){
+ var cs=CONTACTS.map(c=>`<div class='row'><span>${esc(c[0])}</span><span>${esc(c[1])}</span></div>`).join('');
+ return shell('Профіль','Профіль','Тут ви можете переглядати свій профіль, редагувати контакти, додавати посилання на облікові записи та назначати деталі прийому.',`<div style='display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap'><div class='card' style='flex:1 1 420px;max-width:626px;padding:24px'><div class='t' style='gap:18px;align-items:flex-start'><span class='ava big'>${BULB}</span><div><h2 style='margin:10px 0 4px;font-size:19px;font-weight:500'>${ME}</h2><div style='font-size:10.5px;color:var(--muted);margin-bottom:8px'>nao2710250</div><span class='tag'>Студент</span> <span class='tag g'>Навчається</span></div></div><div class='sec'>Дані за місцем навчання</div><div class='row'><span>Підрозділ:</span><span>Факультет інформатики та обчислювальної техніки</span></div><div class='row'><span>Група:</span><span>ІА-51</span></div><div class='row'><span>Форма навчання:</span><span>Денна</span></div><div class='row'><span>Курс навчання:</span><span>2</span></div><div class='row'><span>Спеціальність:</span><span>Інформаційні системи і технології</span></div></div><div class='card' style='flex:1 1 420px;max-width:627px;padding:24px'><div class='sec' style='margin-top:0'>Контакт</div><div class='row'><span style='width:165px'>Корпоративна електронна пошта:</span><span>nakonechnyi.anton_ia51@edu.kpi.ua</span></div>${cs}<div class='sec'>Додати контакт</div><div style='display:flex;gap:14px'><div style='flex:1'><label for='ct'>Вид контакту</label><select id='ct' style='width:100%;height:33px'><option value=''>Оберіть вид контакту</option><option>Telegram</option><option>Телефон</option><option>LinkedIn</option></select></div><div style='flex:1'><label for='cv'>Контакт</label><input id='cv' style='padding-right:10px;height:33px'></div></div><div style='text-align:right;margin-top:8px'><button class='out' id='ca' disabled style='height:33px'>Додати новий</button></div><div class='sec'>Кодекс честі</div><p style='font-size:12px;line-height:1.55'>Представлений <a href='#profile' style='color:var(--primary);font-weight:600'>документ</a> Національного технічного університету України «Київський політехнічний інститут ім. Ігоря Сікорського» розроблений з урахуванням досвіду і зразків кращих університетів світу. Текст формувався на основі пропозицій громади університету, органів студентського самоврядування та профспілкових організацій. Прийняття принципів і норм, що наведені в цьому документі, засвідчується згодою члена університетської громади.</p><p style='font-size:12px;margin-top:20px'>Ви надали згоду, щодо принципів та норм, які наведені в представлених документах.</p><p style='font-size:12px;margin-top:16px'>2025-09-23</p></div></div>`)},
+news:function(){
+ var q=(st.q||'').toLowerCase(),it=NEWS.filter(n=>(n[0]+' '+n[1]).toLowerCase().includes(q));
+ return shell('Оголошення','Оголошення','Тут ви можете переглядати актуальні оголошення університету та бути в курсі всіх важливих новин.',`<div class='card' style='max-width:670px'><input id='nq' placeholder='Пошук' aria-label='Пошук' style='padding-left:12px;margin-bottom:10px'>${it.length?it.map(n=>`<div class='news${n[3]?'':' old'}'><h4>${n[0]}</h4><p>${n[1]}</p>${n[3]?`<a class='out' href='#news' style='display:inline-block;text-decoration:none;margin-bottom:14px'>Детальніше</a><br>`:''}<small>${n[2]}</small></div>`).join(''):`<div class='msg'>Нічого не знайдено. Спробуйте інший запит.</div>`}<div class='pg'><button class='on'>1</button></div></div>`)},
+curator:function(){
+ return shell('Куратор','Куратор','У цьому модулі представлено офіційну інформацію про вашого куратора, зокрема займані посади, кафедри, контактні дані та посилання на персональну сторінку.',`<div class='card' style='max-width:843px;padding:24px'><div class='t' style='gap:16px'><span class='ava big'>${BULB}</span><h2 style='margin:0;font-size:17px;font-weight:500'>Лесик Валентин Олександрович</h2></div><div class='sec'>Інформація про куратора</div><div class='row'><span>Посада(и):</span><span>Кафедра інформаційних систем та технологій ФІОТ</span></div><div class='row' style='padding:4px 0'><span>Контакти:</span></div><div class='row' style='padding:4px 0'><span style='padding-left:10px;font-weight:600;opacity:.6'>Google Scholar</span><span>JrVSGQIAAAAJ</span></div><div class='row'><span>Особиста сторінка:</span><a href='https://intellect.kpi.ua/profile/lvo161' target='_blank' rel='noopener' style='color:var(--primary);font-weight:600;text-decoration:none'>https://intellect.kpi.ua/profile/lvo161</a></div></div>`)},
+messages:function(){
+ return `<div class='bc'>Головна &nbsp;›&nbsp; <b>Повідомлення</b></div><h1>Повідомлення</h1><div class='card' style='max-width:740px;margin-top:18px'><div class='hero'><div><h2>Модуль повідомлень архівовано</h2><p style='font-size:11px'>Модуль «Повідомлення» переведено в архівний режим, тому його функції більше недоступні. Згодом модуль буде остаточно вимкнено.</p><p style='font-size:11px'>Якщо вам потрібні повідомлення за минулі періоди, надішліть запит на адресу support@example.edu.</p><p style='font-size:11px'>Для подальшого спілкування використовуйте корпоративну пошту.</p><button class='save' style='margin-top:12px;padding:12px 14px;font-size:12px'>Звернутися до підтримки</button></div><svg width='140' height='110' viewBox='0 0 140 110' aria-hidden='true'><rect x='8' y='12' width='70' height='90' rx='4' fill='none' stroke='#0f5a9c' stroke-width='3'/><rect x='16' y='24' width='54' height='28' fill='none' stroke='#0f5a9c' stroke-width='3'/><rect x='16' y='60' width='54' height='34' fill='none' stroke='#0f5a9c' stroke-width='3'/><rect x='36' y='34' width='14' height='6' fill='#0f5a9c'/><rect x='36' y='72' width='14' height='6' fill='#0f5a9c'/><circle cx='105' cy='70' r='22' fill='#0f5a9c'/><circle cx='98' cy='64' r='3' fill='#fff'/><circle cx='112' cy='64' r='3' fill='#fff'/></svg></div></div>`},
+survey:function(){
+ var tb=st.tab||0;
+ var body=tb?`<div class='card' style='max-width:1000px'><h3 style='margin:0 0 10px;font-size:13px'>Критерії оцінювання</h3>${SC.map(c=>`<div class='row'><span style='width:360px'>${c}</span><span>Оцінка від 1 до 5, де 5 — найвищий рівень.</span></div>`).join('')}</div>`:`<div class='card' style='max-width:1260px'><h3 style='margin:0 0 14px;font-size:13px'>Результати опитування № 2 за 2025-2026 н.р.</h3><div class='tw'><table class='sv'><tr><th>ПІБ викладача</th><th>Загальна оцінка<br>по університету</th><th>Загальна оцінка<br>по курсу</th>${SC.map(c=>`<th>${c}</th>`).join('')}</tr>${SURV.map(r=>`<tr><td>${esc(r[0])}</td><td><a href='#survey'>${f2(r[1])}</a></td><td><a href='#survey'>${f2(r[2])}</a></td>${r.slice(3).map(v=>`<td>${f2(v)}</td>`).join('')}</tr>`).join('')}</table></div></div>`;
+ return `<div class='bc'>Головна &nbsp;›&nbsp; <b>Опитування</b></div><div style='margin-top:14px'><div class='tabs'><button data-t='0' class='${tb?'':'on'}'>Опитування</button><button data-t='1' class='${tb?'on':''}'>Опис критеріїв</button></div></div><h1 style='margin-top:14px'>Опитування</h1><p class='sub'>З метою підвищення якості освітнього процесу просимо Вас взяти участь в опитуванні щодо оцінювання роботи професорсько-викладацького складу Вашого факультету протягом останнього навчального року.</p>${body}`},
+current:function(){
+ var rows=CUR.filter(function(r){return r[0]===st.year&&(st.half===0||r[1]===st.half)});
+ var h=rows.length?rows.map(function(r){return '<tr><td><a href="#current">'+esc(r[2])+'</a></td><td><span class="chip">'+(SCORE[r[2]]||0)+'/100</span></td><td>'+r[3].map(function(n){return '<div class="t">'+ava(n)+esc(n)+'</div>'}).join("")+'</td></tr>'}).join(""):'<tr><td colspan="3" class="msg">Для цього періоду немає дисциплін. Оберіть інший рік або півріччя.</td></tr>';
+ var seg=[[0,"Всі"],[1,"Перше"],[2,"Друге"]].map(function(x){return '<button data-h="'+x[0]+'" class="'+(st.half===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("");
+ return shell("Поточний контроль","Поточний контроль","Поточний контроль проводиться впродовж семестру з метою забезпечення перевірки рівня підготовки здобувачів на кожному етапі вивчення дисципліни.",
+ '<div class="card"><div class="bar"><h3>Ваші відомості:</h3><div class="ctl">Навчальний рік <select id="yr"><option>2026-2027</option><option>2025-2026</option></select> піврічча <div class="seg">'+seg+'</div></div></div><div class="tw"><table><tr><th>Освітній компонент</th><th>Оцінка</th><th>Викладач</th></tr>'+h+'</table></div></div>')},
+calendar:function(){
+ return shell("Результати календарного контролю","Результати календарного контролю","У модулі представлено підсумки календарних контролів за семестрами із зазначенням дисциплін, викладачів та відміток згідно з графіком навчального процесу.",
+ '<div class="card"><div class="tw"><table class="cal"><tr><th>Освітній компонент</th><th>Викладач</th><th>1 семестр<br>атестація №1</th><th>1 семестр<br>атестація №2</th><th>2 семестр<br>атестація №1</th><th>2 семестр<br>атестація №2</th></tr>'+CAL.map(function(r){return '<tr><td><a href="#calendar">'+esc(r[0])+'</a></td><td><div class="t">'+ava(r[1])+esc(r[1])+'</div></td><td>'+(r[2]?'<span class="bad good">А</span>':'')+'</td><td>'+(r[3]?'<span class="bad good">А</span>':'')+'</td><td></td><td></td></tr>'}).join("")+'</table></div></div>')},
+semester:function(){
+ var rows=SEM.filter(function(r){return !st.sem||r[6]==st.sem||(st.sem==="3"&&r[6]==3)});
+ return shell("Семестровий контроль","Семестровий контроль","Семестровий контроль результатів навчання студентів. Терміни проведення семестрового контролю визначаються навчальним планом. Терміни ліквідації академічної заборгованості визначаються наказом / розпорядженням по університету.",
+ '<div class="card" style="max-width:1100px"><div class="bar"><h3>Ваша сесія:</h3><div class="ctl">Семестр <select id="sm"><option value="">Усі</option><option value="3"'+(st.sem==="3"?" selected":"")+'>Зимова сесія</option></select></div></div><div class="tw"><table class="sem"><tr><th>Дата заходу</th><th>Освітній компонент</th><th>Оцінка</th><th>Вид контролю</th><th>Тип відомості</th><th>Викладач</th><th>Статус</th></tr>'+rows.map(function(r){var ok=r[5]>1;return '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td><td>'+(ok?'<span class="chip">'+r[5]+'</span>':"")+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td><div class="t">'+ava(r[4])+esc(r[4])+'</div></td><td><span class="st'+(ok?" ok":"")+'">'+(ok?"Закрито":"Невідомо")+'</span></td></tr>'}).join("")+'</table></div></div>')},
+settings:function(){
+ var pw=(id,l)=>`<label for='${id}'>${l}</label><div class='f'><input type='password' id='${id}' autocomplete='off'><button type='button' data-eye='${id}' aria-label='Показати пароль'>${EYE}</button></div>`;
+ return shell('Налаштування','Налаштування','Тут ви можете змінити фото, пошту та пароль для свого профілю.',`<div class='card form sf'><h3>Фотографія</h3><div class='t' style='gap:10px;margin:38px 0 34px'><span class='ava big'>${BULB}</span><button class='out' type='button' style='font-size:10.5px'>Змінити</button></div><h3>Контакти</h3><label for='em'>E-mail</label><input id='em' type='email' value='nakonechnyi.a.o.-ia51@edu.kpi.ua' style='padding-right:10px'><h3 style='margin-top:30px'>Пароль</h3>${pw('p0','Поточний пароль')}${pw('p1','Новий пароль')}${pw('p2','Підтвердіть пароль')}<div class='err' id='err' role='alert'></div><div style='text-align:right'><button class='save' id='sv'>Зберегти зміни</button></div></div>`)}
+};
+function stub(t){return function(){return shell(t,t,"Цей розділ ще не реалізовано в навчальній копії.",'<div class="card"><div class="msg">Тут буде вміст сторінки «'+t+'».</div></div>')}}
+function render(){
+ var k=location.hash.slice(1)||"home";
+ var item=NAV.filter(function(n){return n&&n[0]===k})[0]||NAV[0];k=item[0];
+ $("#nav").innerHTML=NAV.map(function(n){return n?'<a href="#'+n[0]+'" class="'+(n[0]===k?"on":"")+'"><span class="ni">'+(IC[n[0]]||"")+'</span><span>'+n[1]+'</span>'+(n[0]==="bonus"?EXT:"")+'</a>':"<hr>"}).join("");
+ $("#app").innerHTML=(R[k]||stub(item[1]))();
+ var y=$("#yr");if(y){y.value=st.year;y.onchange=function(){st.year=y.value;render()}}
+ document.querySelectorAll("[data-h]").forEach(function(b){b.onclick=function(){st.half=+b.dataset.h;render()}});
+ var s=$("#sm");if(s)s.onchange=function(){st.sem=s.value;render()};
+ var nq=$("#nq");if(nq){nq.value=st.q||"";nq.oninput=function(){st.q=nq.value;render();var n=$("#nq");n.focus();n.setSelectionRange(n.value.length,n.value.length)}}
+ document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){st.tab=+b.dataset.t;render()}});
+ var ca=$("#ca");if(ca){var cv=$("#cv"),ct=$("#ct");var up=function(){ca.disabled=!(ct.value&&cv.value.trim())};cv.oninput=up;ct.onchange=up;ca.onclick=function(){CONTACTS.push([ct.value,cv.value.trim()]);render()}}
+ document.querySelectorAll("[data-eye]").forEach(function(b){b.onclick=function(){var i=document.getElementById(b.dataset.eye);i.type=i.type==="password"?"text":"password"}});
+ var sv=$("#sv");if(sv)sv.onclick=function(){
+  var a=$("#p0").value,b=$("#p1").value,c=$("#p2").value,e=$("#err"),m=$("#em").value;
+  e.style.color="var(--bad)";
+  if(!/^\S+@\S+\.\S+$/.test(m))return e.textContent="Введіть коректну адресу e-mail.";
+  if(a||b||c){
+   if(!a)return e.textContent="Введіть поточний пароль.";
+   if(b.length<8)return e.textContent="Новий пароль має містити щонайменше 8 символів.";
+   if(b!==c)return e.textContent="Паролі не збігаються.";
+  }
+  e.style.color="var(--ok)";e.textContent="Зміни збережено.";
+ };
+}
+window.addEventListener("hashchange",render);
+function menu(o){document.body.classList.toggle("open",o);$("#menu").setAttribute("aria-expanded",o?"true":"false")}
+$("#menu").onclick=function(){menu(!document.body.classList.contains("open"))};
+$("#bd").onclick=function(){menu(false)};
+$("#nav").onclick=function(e){if(e.target.closest("a"))menu(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")menu(false)});
+$("#hav").innerHTML=BULB;
+render();
+</script>
+</body>
+</html>
